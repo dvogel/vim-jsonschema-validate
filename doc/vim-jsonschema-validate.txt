@@ -1,0 +1,50 @@
+*vim-jsonschema-validate.txt*  Validate buffers against JSON schemas
+
+==============================================================================
+CONTENTS                                       *vim-jsonschema-validate*
+
+    1. Commands .............. |jsonschema-validate-commands|
+    2. Validation ............ |jsonschema-validate-validation|
+    3. Configuration ......... |jsonschema-validate-config|
+
+
+==============================================================================
+1. COMMANDS                                *jsonschema-validate-commands*
+
+                                                      *:JsonSchemaForBuffer*
+:JsonSchemaForBuffer {name}
+        Configure the current buffer to use a specific schema file.
+
+        {name} may be a local file path or the name of a file in the plugin
+        data directory.
+
+        The schema path will be stored in |b:jsonSchema|.
+
+                                                      *:JsonSchemaDownload*
+:JsonSchemaDownload {url}
+        Download a schema file and store it in the plugin data directory.
+
+	You must have `curl` installed on your `PATH`.
+
+
+==============================================================================
+2. VALIDATION                            *jsonschema-validate-validation*
+
+Validation happens each time the buffer is saved. This is usually very fast.
+However, if you are validating an extremely large file, you may need to be
+patient. You can edit the file while the validation is being performed.
+However if you edit the file before validation completes, you will not see the
+validation errors from the previous save.
+<
+==============================================================================
+3. CONFIGURATION                             *jsonschema-validate-config*
+
+                                       *g:jsonschema_validate_executable*
+g:jsonschema_validate_executable
+        Name or path of the `jsonschema` tool. Default: "jsonschema".
+
+                                          *jsonschema-validate-highlighting*
+The buffer signs can be highlighted by using the `JsonSchemaValidateError`
+highlight group.
+
+ vim:tw=78:ts=8:noet:ft=help:norl:
